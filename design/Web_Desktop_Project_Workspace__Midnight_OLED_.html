@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyPulse — Web Desktop Project Workspace (Midnight OLED)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="171bf2408f73b5df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-success': '#16A34A',
+        'light-on-success': '#002109',
+        'light-success-container': '#C5FFC8',
+        'light-on-success-container': '#003914',
+        'light-warning': '#EA580C',
+        'light-on-warning': '#370E00',
+        'light-warning-container': '#FFEDE7',
+        'light-on-warning-container': '#5A1C00',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'dark-background': '#090D16',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#05080F',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-low': '#090D16',
+        'dark-surface-container': '#111827',
+        'dark-surface-container-high': '#1E293B',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#00174B',
+        'dark-primary-container': '#002A78',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#2F1500',
+        'dark-secondary-container': '#4D2600',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-success': '#22C55E',
+        'dark-on-success': '#002109',
+        'dark-success-container': '#003914',
+        'dark-on-success-container': '#C5FFC8',
+        'dark-warning': '#F97316',
+        'dark-on-warning': '#370E00',
+        'dark-warning-container': '#5A1C00',
+        'dark-on-warning-container': '#FFDBCE',
+        'dark-error': '#EF4444',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#690005',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-code-ligatures {
+      font-variant-ligatures: contextual;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-background dark:bg-dark-background">
+
+    <!-- Top Workspace Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand & Project Breadcrumb -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PyPulse</span>
+          <span class="text-light-outline dark:text-dark-outline" aria-hidden="true">/</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Module 3: FastAPI Routes</span>
+          <span class="text-light-outline dark:text-dark-outline" aria-hidden="true">/</span>
+          <h1 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Task Tracker API</h1>
+        </div>
+      </div>
+
+      <!-- Right: Cloud Sync, Run CTA, Streak, Theme Toggle -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div id="cloud-status" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant" role="status" aria-live="polite">
+          <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success" aria-hidden="true">cloud_done</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Saved to cloud</span>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="run-code-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Run code and verify tests (Control or Command plus Enter)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">Run &amp; Verify</span>
+        </button>
+
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="12 day streak" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm">12d</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to Clean Light Mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Pane Split Layout (30% / 40% / 30%) -->
+    <main class="flex-1 p-gutter-lg grid grid-cols-1 lg:grid-cols-10 gap-gutter-lg items-stretch">
+
+      <!-- LEFT PANE (30%): Project Brief, Milestone Checklist & Socratic AI Mentor -->
+      <section aria-label="Project brief and AI mentor" class="lg:col-span-3 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col overflow-hidden">
+        <!-- Pane Tabs -->
+        <div role="tablist" aria-label="Guidance views" class="px-gutter-md pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+          <button type="button" role="tab" aria-selected="true" data-left-tab="brief" class="px-gutter-md py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Brief &amp; Steps</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-left-tab="mentor" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">AI Mentor</span>
+          </button>
+        </div>
+
+        <!-- Tab Panel: Brief & Steps -->
+        <div id="left-panel-brief" role="tabpanel" class="p-gutter-lg flex-1 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                Create Task Endpoint
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3/4 done</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Build a <code class="font-code text-code-sm text-light-primary dark:text-dark-primary">POST /tasks</code> route that validates titles with Pydantic and returns <code class="font-code text-code-sm">201 Created</code>.
+            </p>
+          </div>
+
+          <!-- Step-by-Step Milestone Checklist -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Milestones</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Define <code class="font-code text-code-sm">TaskCreate</code> schema with min length 1</span>
+              </li>
+              <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Return <code class="font-code text-code-sm">status_code=201</code> on valid POST</span>
+              </li>
+              <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Append created task to in-memory store</span>
+              </li>
+              <li class="rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-on-primary-container dark:text-dark-on-primary-container shrink-0 mt-0.5" aria-hidden="true">radio_button_checked</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container">Add <code class="font-code text-code-sm">-&gt; TaskOut</code> return type hint for ruff</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Socratic AI Mentor -->
+        <div id="left-panel-mentor" role="tabpanel" class="hidden p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="rounded-md bg-light-surface-variant dark:bg-dark-surface-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Socratic Mentor</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+                Your tests are all green! Looking at <code class="font-code text-code-sm">ruff</code>&#39;s tip on line 11, what return annotation tells FastAPI and teammates what shape <code class="font-code text-code-sm">create_task</code> returns?
+              </p>
+            </div>
+            <div class="rounded-md bg-light-primary-container dark:bg-dark-primary-container p-gutter-md self-end max-w-[85%]">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container text-pretty">
+                Should it be <code class="font-code text-code-sm">-&gt; TaskOut</code>?
+              </p>
+            </div>
+            <div class="rounded-md bg-light-surface-variant dark:bg-dark-surface-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Socratic Mentor</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+                Spot on. Add <code class="font-code text-code-sm">-&gt; TaskOut</code> after the parentheses on line 11 and hit Run to clear the ruff tip.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <input type="text" aria-label="Ask Socratic AI Mentor" placeholder="Ask for a hint..." class="flex-1 rounded-md bg-light-surface-variant dark:bg-dark-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <button type="button" aria-label="Send message to AI Mentor" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER PANE (40%): Multi-file Code Editor & IDE Tweaks -->
+      <section aria-label="Code editor" class="lg:col-span-4 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col overflow-hidden relative">
+        <!-- File Tabs & Editor Toolbar -->
+        <div class="px-gutter-md pt-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div role="tablist" aria-label="Project files" class="flex items-center gap-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-file-tab="main.py" class="px-gutter-md py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface font-code text-code-sm">
+              <span data-design-text-token="code-sm">main.py</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file-tab="schemas.py" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-code text-code-sm">
+              <span data-design-text-token="code-sm">schemas.py</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file-tab="test_main.py" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-code text-code-sm">
+              <span data-design-text-token="code-sm">test_main.py</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs pb-gutter-xs">
+            <button id="snapshot-btn" type="button" aria-label="Open Cloud Snapshot Timeline" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm tabular-nums transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-sm">v14</span>
+            </button>
+
+            <button id="tweaks-toggle-btn" type="button" aria-expanded="false" aria-controls="ide-tweaks-panel" aria-label="Essential IDE Tweaks" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">settings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Essential IDE Tweaks Popover Panel (Hidden by default) -->
+        <div id="ide-tweaks-panel" role="dialog" aria-label="Essential IDE Tweaks" class="hidden absolute top-12 right-gutter-md z-20 w-72 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">IDE Tweaks</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Esc to close</span>
+          </div>
+
+          <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Line Numbers</span>
+            <input id="toggle-line-numbers" type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary">
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Inline Auto-Complete Hints</span>
+            <input id="toggle-inline-hints" type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Code Font</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" data-font-choice="Fira Code" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-code text-code-sm">
+                <span data-design-text-token="code-sm">Fira Code</span>
+              </button>
+              <button type="button" data-font-choice="JetBrains Mono" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-code-sm">
+                <span data-design-text-token="code-sm">JetBrains</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" class="w-full px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-sm">Restore Previous Working Version</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Code Editor Surface -->
+        <div id="code-editor-body" class="flex-1 bg-light-surface-variant dark:bg-dark-surface-variant p-gutter-lg font-code font-code-ligatures text-code-md overflow-x-auto flex flex-col gap-gutter-xs" tabindex="0" aria-label="Python code editor for main.py">
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1</span><code class="text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">from</span> fastapi <span class="text-light-primary dark:text-dark-primary font-medium">import</span> FastAPI, status</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span><code class="text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">from</span> schemas <span class="text-light-primary dark:text-dark-primary font-medium">import</span> TaskCreate, TaskOut</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3</span><code class="text-light-on-surface dark:text-dark-on-surface"> </code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4</span><code class="text-light-on-surface dark:text-dark-on-surface">app = FastAPI(title=<span class="text-light-on-success-container dark:text-dark-success">&#34;Task Tracker&#34;</span>)</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5</span><code class="text-light-on-surface dark:text-dark-on-surface">tasks_db: list[TaskOut] = []</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">6</span><code class="text-light-on-surface dark:text-dark-on-surface"> </code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">7</span><code class="text-light-on-surface dark:text-dark-on-surface"><span class="text-light-on-secondary-container dark:text-dark-secondary">@app.post</span>(</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">8</span><code class="text-light-on-surface dark:text-dark-on-surface">    <span class="text-light-on-success-container dark:text-dark-success">&#34;/tasks&#34;</span>,</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">9</span><code class="text-light-on-surface dark:text-dark-on-surface">    status_code=status.HTTP_201_CREATED,</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">10</span><code class="text-light-on-surface dark:text-dark-on-surface">)</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed bg-light-warning-container dark:bg-dark-warning-container rounded-sm px-gutter-xs -mx-gutter-xs">
+            <span class="line-num w-6 text-right select-none text-light-on-warning-container dark:text-dark-on-warning-container tabular-nums">11</span>
+            <code class="text-light-on-warning-container dark:text-dark-on-warning-container"><span class="font-medium">def</span> create_task(payload: TaskCreate): <span id="inline-hint-text" class="text-light-on-warning-container dark:text-dark-on-warning-container"># -&gt; TaskOut</span></code>
+          </div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12</span><code class="text-light-on-surface dark:text-dark-on-surface">    new_task = TaskOut(id=len(tasks_db) + 1, title=payload.title)</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">13</span><code class="text-light-on-surface dark:text-dark-on-surface">    tasks_db.append(new_task)</code></div>
+          <div class="flex gap-gutter-lg leading-relaxed"><span class="line-num w-6 text-right select-none text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14</span><code class="text-light-on-surface dark:text-dark-on-surface">    <span class="text-light-primary dark:text-dark-primary font-medium">return</span> new_task</code></div>
+        </div>
+
+        <!-- Editor Footer Status -->
+        <div class="px-gutter-lg py-gutter-sm bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python 3.12 · FastAPI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Ln 11, Col 34 · Ctrl+Enter to Run</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE (30%): Tests & Lint, Terminal, API Preview -->
+      <section aria-label="Test runner, terminal, and API preview" class="lg:col-span-3 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col overflow-hidden">
+        <!-- Pane Tabs -->
+        <div role="tablist" aria-label="Output views" class="px-gutter-md pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+          <button type="button" role="tab" aria-selected="true" data-right-tab="tests" class="px-gutter-md py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tests &amp; Lint</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-right-tab="terminal" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Terminal</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-right-tab="preview" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">API</span>
+          </button>
+        </div>
+
+        <!-- Tab Panel: Tests & Lint -->
+        <div id="right-panel-tests" role="tabpanel" class="p-gutter-lg flex-1 flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">pytest 6/6 passed</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.18s</span>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <code data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">test_create_task_201</code>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PASS</span>
+            </li>
+            <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <code data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">test_empty_title_422</code>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PASS</span>
+            </li>
+            <li class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <code data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">test_list_tasks</code>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PASS</span>
+            </li>
+          </ul>
+
+          <!-- Ruff PEP 8 Readability Tip -->
+          <div class="rounded-md bg-light-warning-container dark:bg-dark-warning-container p-gutter-md flex flex-col gap-gutter-xs" role="status">
+            <div class="flex items-center gap-gutter-xs text-light-on-warning-container dark:text-dark-on-warning-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lightbulb</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">ruff readability tip · Line 11</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-warning-container dark:text-dark-on-warning-container text-pretty">
+              Add a return type annotation (<code class="font-code text-code-sm">-&gt; TaskOut</code>) so FastAPI auto-generates clean response schemas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Terminal (Hidden by default) -->
+        <div id="right-panel-terminal" role="tabpanel" class="hidden flex-1 bg-light-surface-variant dark:bg-dark-surface-variant p-gutter-lg font-code text-code-sm text-light-on-surface dark:text-dark-on-surface flex flex-col gap-gutter-xs">
+          <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant">$ pytest -q</div>
+          <div class="text-light-on-success-container dark:text-dark-success">6 passed in 0.18s</div>
+          <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-sm">$ ruff check main.py</div>
+          <div class="text-light-on-warning-container dark:text-dark-on-warning-container bg-light-warning-container dark:bg-dark-warning-container px-gutter-sm py-gutter-xs rounded-sm">ANN201 Missing return type annotation for `create_task`</div>
+        </div>
+
+        <!-- Tab Panel: API Preview (Hidden by default) -->
+        <div id="right-panel-preview" role="tabpanel" class="hidden p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+          <div class="rounded-md bg-light-surface-variant dark:bg-dark-surface-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <code data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">https://vm-4821.pypulse.dev/docs</code>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-success-container dark:text-dark-success">Live</span>
+          </div>
+          <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="code-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-code text-code-sm">POST</span>
+              <code data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">/tasks</code>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Creates a new task and returns 201 Created.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (toggleBtn && themeIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          toggleBtn.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to Clean Light Mode' : 'Switch to Midnight OLED Dark Mode'
+          );
+        });
+      }
+
+      function setupTabs(tabAttr, panelMap) {
+        const tabs = document.querySelectorAll('[' + tabAttr + ']');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const target = tab.getAttribute(tabAttr);
+            tabs.forEach(function (t) {
+              const active = t === tab;
+              t.setAttribute('aria-selected', String(active));
+              t.classList.toggle('border-light-primary', active);
+              t.classList.toggle('dark:border-dark-primary', active);
+              t.classList.toggle('text-light-primary', active);
+              t.classList.toggle('dark:text-dark-primary', active);
+              t.classList.toggle('border-transparent', !active);
+              t.classList.toggle('text-light-on-surface-variant', !active);
+              t.classList.toggle('dark:text-dark-on-surface-variant', !active);
+            });
+            Object.keys(panelMap).forEach(function (key) {
+              const el = document.getElementById(panelMap[key]);
+              if (el) el.classList.toggle('hidden', key !== target);
+            });
+          });
+        });
+      }
+
+      setupTabs('data-left-tab', {
+        brief: 'left-panel-brief',
+        mentor: 'left-panel-mentor',
+      });
+
+      setupTabs('data-right-tab', {
+        tests: 'right-panel-tests',
+        terminal: 'right-panel-terminal',
+        preview: 'right-panel-preview',
+      });
+
+      const tweaksBtn = document.getElementById('tweaks-toggle-btn');
+      const tweaksPanel = document.getElementById('ide-tweaks-panel');
+      if (tweaksBtn && tweaksPanel) {
+        tweaksBtn.addEventListener('click', function () {
+          const isHidden = tweaksPanel.classList.toggle('hidden');
+          tweaksBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      const lineToggle = document.getElementById('toggle-line-numbers');
+      if (lineToggle) {
+        lineToggle.addEventListener('change', function () {
+          document.querySelectorAll('.line-num').forEach(function (el) {
+            el.classList.toggle('hidden', !lineToggle.checked);
+          });
+        });
+      }
+
+      const hintToggle = document.getElementById('toggle-inline-hints');
+      const hintText = document.getElementById('inline-hint-text');
+      if (hintToggle && hintText) {
+        hintToggle.addEventListener('change', function () {
+          hintText.classList.toggle('hidden', !hintToggle.checked);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && tweaksPanel && !tweaksPanel.classList.contains('hidden')) {
+          tweaksPanel.classList.add('hidden');
+          if (tweaksBtn) tweaksBtn.setAttribute('aria-expanded', 'false');
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+          const runBtn = document.getElementById('run-code-btn');
+          if (runBtn) runBtn.click();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyPulse — Parsons Problem Practice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="171bf2408f73b5df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-success': '#16A34A',
+        'light-on-success': '#002109',
+        'light-success-container': '#C5FFC8',
+        'light-on-success-container': '#003914',
+        'light-warning': '#EA580C',
+        'light-on-warning': '#370E00',
+        'light-warning-container': '#FFEDE7',
+        'light-on-warning-container': '#5A1C00',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'dark-background': '#090D16',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#05080F',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-low': '#090D16',
+        'dark-surface-container': '#111827',
+        'dark-surface-container-high': '#1E293B',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#00174B',
+        'dark-primary-container': '#002A78',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#2F1500',
+        'dark-secondary-container': '#4D2600',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-success': '#22C55E',
+        'dark-on-success': '#002109',
+        'dark-success-container': '#003914',
+        'dark-on-success-container': '#C5FFC8',
+        'dark-warning': '#F97316',
+        'dark-on-warning': '#370E00',
+        'dark-warning-container': '#5A1C00',
+        'dark-on-warning-container': '#FFDBCE',
+        'dark-error': '#EF4444',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#690005',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-code-ligatures {
+      font-variant-ligatures: contextual;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-light-background dark:bg-dark-background relative">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-background dark:bg-dark-background border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <!-- Drill Progress -->
+      <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-background dark:text-dark-on-background">Parsons Problem</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2 / 4</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Drill 2 of 4">
+          <div class="h-full w-1/2 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="25 XP reward" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[15px] text-light-secondary dark:text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-sm">+25 XP</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to Midnight OLED Dark Mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Focused Single-Column Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Prompt Card -->
+      <section aria-labelledby="parsons-prompt-heading">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <h1 id="parsons-prompt-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Filter Completed Tasks
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Arrange the lines in order and indent each block so <code class="font-code text-code-sm text-light-primary dark:text-dark-primary">filter_done(tasks)</code> returns only completed items.
+          </p>
+        </article>
+      </section>
+
+      <!-- Parsons Code Blocks Workspace -->
+      <section aria-label="Code blocks to reorder and indent" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Drag or use arrows to reorder &amp; indent</span>
+          <span data-design-text-token="code-sm" class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4-space indent</span>
+        </div>
+
+        <div id="parsons-list" class="rounded-lg bg-light-surface-variant dark:bg-dark-surface-variant border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" role="list">
+
+          <!-- Line 1 (Locked / Top) -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm" data-indent="0" data-correct-order="0" data-correct-indent="0" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line def filter_done(tasks):">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">def</span> filter_done(tasks):</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-move="up" aria-label="Move line up" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button type="button" data-move="down" aria-label="Move line down" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line 2 -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm ml-4" data-indent="1" data-correct-order="1" data-correct-indent="1" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line done = []">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface">done = []</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-indent-dir="-1" aria-label="Decrease indentation" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">format_indent_decrease</span>
+              </button>
+              <button type="button" data-indent-dir="1" aria-label="Increase indentation" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">format_indent_increase</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line 3 -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm ml-4" data-indent="1" data-correct-order="2" data-correct-indent="1" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line for task in tasks:">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">for</span> task <span class="text-light-primary dark:text-dark-primary font-medium">in</span> tasks:</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-move="up" aria-label="Move line up" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button type="button" data-move="down" aria-label="Move line down" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line 4 (Highlighted active block needing indent) -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border-2 border-light-primary dark:border-dark-primary p-gutter-md flex items-center justify-between gap-gutter-sm ml-4" data-indent="1" data-correct-order="3" data-correct-indent="2" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-primary dark:text-dark-primary cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line if task[&#39;done&#39;]:">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">if</span> task[<span class="text-light-on-success-container dark:text-dark-success">&#34;done&#34;</span>]:</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-indent-dir="-1" aria-label="Decrease indentation" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">format_indent_decrease</span>
+              </button>
+              <button type="button" data-indent-dir="1" aria-label="Increase indentation" class="w-7 h-7 rounded-sm bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">format_indent_increase</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line 5 (Scrambled below return) -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm ml-4" data-indent="1" data-correct-order="5" data-correct-indent="1" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line return done">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface"><span class="text-light-primary dark:text-dark-primary font-medium">return</span> done</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-move="up" aria-label="Move line up" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button type="button" data-move="down" aria-label="Move line down" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line 6 -->
+          <div class="parsons-block rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm ml-8" data-indent="2" data-correct-order="4" data-correct-indent="3" role="listitem">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <button type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Drag handle for line done.append(task)">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drag_indicator</span>
+              </button>
+              <code data-design-text-token="code-sm" class="font-code font-code-ligatures text-code-sm text-light-on-surface dark:text-dark-on-surface">done.append(task)</code>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-move="up" aria-label="Move line up" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button type="button" data-move="down" aria-label="Move line down" class="w-7 h-7 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Constructive Feedback Area -->
+      <div id="feedback-banner" role="status" aria-live="polite" class="hidden rounded-lg bg-light-warning-container dark:bg-dark-warning-container p-gutter-md flex items-start gap-gutter-sm">
+        <span id="feedback-icon" class="material-symbols-outlined text-[18px] text-light-on-warning-container dark:text-dark-on-warning-container shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+        <p id="feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-warning-container dark:text-dark-on-warning-container text-pretty"></p>
+      </div>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-secondary -->
+      <button id="hint-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+        <span data-design-text-token="label-lg">Hint</span>
+      </button>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="check-solution-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Check Solution</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (toggleBtn && themeIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          toggleBtn.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to Clean Light Mode' : 'Switch to Midnight OLED Dark Mode'
+          );
+        });
+      }
+
+      const list = document.getElementById('parsons-list');
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackText = document.getElementById('feedback-text');
+      const hintBtn = document.getElementById('hint-btn');
+      const checkBtn = document.getElementById('check-solution-btn');
+
+      if (list) {
+        list.addEventListener('click', function (e) {
+          const moveBtn = e.target.closest('[data-move]');
+          if (moveBtn) {
+            const block = moveBtn.closest('.parsons-block');
+            if (!block) return;
+            const dir = moveBtn.getAttribute('data-move');
+            if (dir === 'up' && block.previousElementSibling) {
+              list.insertBefore(block, block.previousElementSibling);
+            } else if (dir === 'down' && block.nextElementSibling) {
+              list.insertBefore(block.nextElementSibling, block);
+            }
+          }
+
+          const indentBtn = e.target.closest('[data-indent-dir]');
+          if (indentBtn) {
+            const block = indentBtn.closest('.parsons-block');
+            if (!block) return;
+            const delta = parseInt(indentBtn.getAttribute('data-indent-dir'), 10);
+            const current = parseInt(block.getAttribute('data-indent'), 10) || 0;
+            const next = Math.max(0, Math.min(3, current + delta));
+            block.setAttribute('data-indent', String(next));
+            block.classList.remove('ml-0', 'ml-4', 'ml-8', 'ml-12');
+            if (next === 1) block.classList.add('ml-4');
+            if (next === 2) block.classList.add('ml-8');
+            if (next === 3) block.classList.add('ml-12');
+          }
+        });
+      }
+
+      if (hintBtn && feedbackBanner && feedbackText) {
+        hintBtn.addEventListener('click', function () {
+          feedbackBanner.classList.remove('hidden');
+          feedbackText.textContent = 'Clue: Remember to append matching tasks inside the if block before returning done at the end of the function.';
+        });
+      }
+
+      if (checkBtn && list && feedbackBanner && feedbackText) {
+        checkBtn.addEventListener('click', function () {
+          const blocks = Array.from(list.querySelectorAll('.parsons-block'));
+          const allCorrect = blocks.every(function (b, idx) {
+            return (
+              parseInt(b.getAttribute('data-correct-order'), 10) === idx &&
+              parseInt(b.getAttribute('data-correct-indent'), 10) === parseInt(b.getAttribute('data-indent'), 10)
+            );
+          });
+          feedbackBanner.classList.remove('hidden');
+          feedbackText.textContent = allCorrect
+            ? 'All 6 lines and indentations match! +25 XP earned.'
+            : 'Almost there! Check the indentation of your if block and make sure return done runs after the loop.';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
